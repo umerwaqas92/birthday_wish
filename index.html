@@ -509,9 +509,9 @@
         }
 
         .memories-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             max-width: 350px;
             margin: 0 auto;
         }
@@ -525,18 +525,13 @@
             overflow: hidden;
             transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 2px solid transparent;
-        }
-
-        .memory-photo:nth-child(3n+1) {
             transform: rotate(-3deg);
         }
 
-        .memory-photo:nth-child(3n+2) {
-            transform: rotate(2deg);
-        }
-
-        .memory-photo:nth-child(3n) {
-            transform: rotate(-1deg);
+        .single-photo {
+            width: min(280px, 80vw);
+            height: min(280px, 80vw);
+            object-fit: cover;
         }
 
         .memory-photo::before {
@@ -549,7 +544,7 @@
         }
 
         .memory-photo:hover {
-            transform: scale(1.08) rotate(0deg) !important;
+            transform: scale(1.08) rotate(0deg);
             border-color: var(--primary);
             box-shadow: 0 20px 50px rgba(255, 71, 126, 0.4);
             z-index: 10;
@@ -586,67 +581,6 @@
             padding: 30px 20px;
         }
 
-        .memories-title {
-            font-size: clamp(1.5rem, 5vw, 2rem);
-            font-weight: 600;
-            background: linear-gradient(135deg, var(--accent), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 35px;
-        }
-
-        .memories-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            max-width: 350px;
-            margin: 0 auto;
-        }
-
-        .memory-photo {
-            aspect-ratio: 1;
-            border-radius: 20px;
-            object-fit: cover;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 2px solid transparent;
-        }
-
-        .memory-photo:nth-child(3n+1) {
-            transform: rotate(-3deg);
-        }
-
-        .memory-photo:nth-child(3n+2) {
-            transform: rotate(2deg);
-        }
-
-        .memory-photo:nth-child(3n) {
-            transform: rotate(-1deg);
-        }
-
-        .memory-photo::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(168, 85, 257, 0.4), rgba(255, 71, 126, 0.4));
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .memory-photo:hover {
-            transform: scale(1.08) rotate(0deg) !important;
-            border-color: var(--primary);
-            box-shadow: 0 20px 50px rgba(255, 71, 126, 0.4);
-            z-index: 10;
-        }
-
-        .memory-photo:hover::before {
-            opacity: 1;
-        }
-
         /* Screen 7: Special Message */
         .special-screen {
             text-align: center;
@@ -671,6 +605,18 @@
             color: var(--primary);
             margin-bottom: 30px;
             backdrop-filter: blur(10px);
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(255, 71, 126, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(168, 85, 247, 0.5), 0 0 50px rgba(255, 71, 126, 0.3);
+                transform: scale(1.02);
+            }
         }
 
         .special-title {
@@ -681,6 +627,16 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            animation: titleShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 71, 126, 0.5));
+            }
         }
 
         .message-card {
@@ -694,6 +650,20 @@
         }
 
         .message-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--gold), var(--primary));
+            background-size: 400% 400%;
+            border-radius: 26px;
+            z-index: -1;
+            animation: borderGlow 4s ease infinite;
+        }
+
+        .message-card::after {
             content: '"';
             position: absolute;
             top: -20px;
@@ -703,6 +673,17 @@
             color: var(--primary);
             opacity: 0.2;
             line-height: 1;
+            animation: quotePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes quotePulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.05); }
         }
 
         .message-line {
@@ -727,9 +708,13 @@
         .message-line:nth-child(6) { animation-delay: 1.8s; }
 
         @keyframes messageFadeIn {
-            to {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
@@ -742,7 +727,81 @@
             background-clip: text;
             font-style: italic;
             opacity: 0;
-            animation: messageFadeIn 0.8s ease 2.2s forwards;
+            animation: messageFadeIn 0.8s ease 2.2s forwards, signatureGlow 2s ease-in-out infinite 2.2s;
+        }
+
+        @keyframes signatureGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 71, 126, 0.3)); }
+            50% { filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.5)); }
+        }
+
+        /* Floating Hearts Container */
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effects */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkleAnim 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+            }
+        }
+
+        .sparkles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .special-container {
+            position: relative;
+            z-index: 2;
         }
 
         /* Confetti Canvas */
@@ -798,7 +857,6 @@
 
             .memories-grid {
                 max-width: 300px;
-                gap: 12px;
             }
 
             .message-card {
@@ -817,9 +875,12 @@
             }
 
             .memories-grid {
-                grid-template-columns: repeat(3, 1fr);
                 max-width: 500px;
-                gap: 20px;
+            }
+
+            .single-photo {
+                width: 350px;
+                height: 350px;
             }
 
             .envelope {
@@ -906,6 +967,27 @@
             box-shadow: 0 0 30px rgba(255, 71, 126, 0.2);
         }
 
+        .input-field[type="file"] {
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+
+        .input-field[type="file"]::file-selector-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-field[type="file"]::file-selector-button:hover {
+            transform: translateY(-2px);
+        }
+
         .submit-btn {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
@@ -975,6 +1057,11 @@
                 <div class="input-group">
                     <label class="input-label" for="birthday-age">Turning Age (optional)</label>
                     <input type="number" id="birthday-age" class="input-field" placeholder="e.g., 25" min="1" max="150">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="memory-image">Add a Photo (optional)</label>
+                    <input type="file" id="memory-image" class="input-field" accept="image/*">
                 </div>
 
                 <button class="submit-btn" id="start-btn">Create Magic</button>
@@ -1108,22 +1195,19 @@
     <div class="screen memories-screen" id="screen-6">
         <h2 class="memories-title">Our Beautiful Memories</h2>
         <div class="memories-grid" id="memories-grid">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%23ff477e' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E📸%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 1">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%23a855f7' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E😊%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 2">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%2306b6d4' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E💫%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 3">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%23fbbf24' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E🎉%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%234ecdc4' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E🌟%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%23f87171' width='150' height='150'/%3E%3Ctext x='75' y='80' text-anchor='middle' fill='white' font-size='45'%3E❤️%3C/text%3E%3C/svg%3E" class="memory-photo" alt="Memory 6">
+            <img src="imges/memory.jpeg" class="memory-photo single-photo" alt="Memory">
         </div>
         <p class="memories-hint">Every moment with you is a treasure</p>
     </div>
 
     <!-- Screen 7: Special Message -->
     <div class="screen special-screen" id="screen-7">
+        <div class="floating-hearts" id="floating-hearts"></div>
         <div class="special-container">
             <span class="special-badge">A Special Message</span>
             <h2 class="special-title">For The Most Amazing Person</h2>
             <div class="message-card">
+                <div class="sparkles-container"></div>
                 <p class="message-line">Madaam G, on your special day, I want you to know just how incredibly special you are to everyone around you.</p>
                 <p class="message-line">Your beautiful smile lights up every room, and your kind heart touches the lives of everyone you meet.</p>
                 <p class="message-line">Thank you for being such a wonderful presence in this world - your warmth and compassion inspire us all.</p>
@@ -1335,11 +1419,28 @@
             birthdayName = name;
             birthdayAge = ageInput.value.trim();
 
-            // Update celebration title with the name
-            document.getElementById('birthday-name-display').textContent = birthdayName;
-
-            // Generate share link
-            generateShareLink(name, birthdayAge);
+            // Handle memory image upload
+            const imageInput = document.getElementById('memory-image');
+            if (imageInput.files && imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Store image in localStorage for persistence
+                    localStorage.setItem('memoryImage', e.target.result);
+                    // Update the memory photo with the uploaded image
+                    const memoryPhoto = document.querySelector('.memory-photo');
+                    if (memoryPhoto) {
+                        memoryPhoto.src = e.target.result;
+                    }
+                    // Continue with the flow
+                    document.getElementById('birthday-name-display').textContent = birthdayName;
+                    generateShareLink(name, birthdayAge);
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                // No image uploaded, keep default and continue
+                document.getElementById('birthday-name-display').textContent = birthdayName;
+                generateShareLink(name, birthdayAge);
+            }
         }
 
         // Generate and show share link
@@ -1430,6 +1531,15 @@
                 document.getElementById('birthday-name').focus();
             }
 
+            // Load memory image from localStorage if exists
+            const storedImage = localStorage.getItem('memoryImage');
+            if (storedImage) {
+                const memoryPhoto = document.querySelector('.memory-photo');
+                if (memoryPhoto) {
+                    memoryPhoto.src = storedImage;
+                }
+            }
+
             // Form submit handler
             document.getElementById('start-btn').addEventListener('click', handleFormSubmit);
 
@@ -1453,9 +1563,49 @@
                     if (mutation.target.classList.contains('active') &&
                         mutation.target.id === 'screen-7') {
                         updateSpecialMessage();
+                        startFloatingHearts();
+                        addSparkles();
                     }
                 });
             });
+
+            // Floating hearts animation
+            function startFloatingHearts() {
+                const container = document.getElementById('floating-hearts');
+                const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '🧡', '💛', '💚', '💙', '💜'];
+                container.innerHTML = '';
+
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                    container.appendChild(heart);
+                }
+            }
+
+            // Sparkles around message card
+            function addSparkles() {
+                const card = document.querySelector('.message-card');
+                if (!card) return;
+
+                const sparkleContainer = document.querySelector('.sparkles-container');
+                if (!sparkleContainer) return;
+
+                sparkleContainer.innerHTML = '';
+
+                for (let i = 0; i < 8; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    sparkleContainer.appendChild(sparkle);
+                }
+            }
 
             Object.values(screens).forEach(screen => {
                 if (screen) {
